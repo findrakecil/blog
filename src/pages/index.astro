@@ -1,7 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const description = "Freelance Web Developer";
+const title = `Liffindra Angga Zaaldian - ${description}`;
+const url = "https://findrakecil.dev";
 ---
 
-<Layout>
+<Layout title={title} description={description} ogUrl={url}>
   <h1>Astro</h1>
 </Layout>
