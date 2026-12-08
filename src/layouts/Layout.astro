@@ -1,5 +1,5 @@
 ---
-import "../styles/global.css";
+import "@/styles/global.css";
 
 const {
   lang = "en",
@@ -39,7 +39,7 @@ const {
     <meta property="twitter:image" content={ogImage} />
     <meta property="twitter:image:alt" content={ogImageAlt} />
   </head>
-  <body>
+  <body class="@container">
     <slot />
   </body>
 </html>
