@@ -10,17 +10,6 @@ const {
   ogImage,
   ogImageAlt,
 } = Astro.props;
-
-const navMenuLinks = [
-  {
-    label: "About",
-    to: "#",
-  },
-  {
-    label: "Blog",
-    to: "#",
-  },
-];
 ---
 
 <html lang={lang}>
@@ -50,34 +39,7 @@ const navMenuLinks = [
     <meta property="twitter:image" content={ogImage} />
     <meta property="twitter:image:alt" content={ogImageAlt} />
   </head>
-  <body class="bg-white">
-    <header class="bg-white/75 backdrop-blur-sm border-b border-neutral-500 h-16 sticky top-0 z-50">
-      <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 h-full">
-        <div class="lg:flex-1 flex items-center gap-1.5">
-          <div class="shrink-0 font-bold text-xl text-highlighted flex items-end gap-1.5">
-            Findra
-          </div>
-        </div>
-        <div class="flex">
-          <nav class="relative flex gap-1.5 [&>div]:min-w-0 items-center justify-between">
-            <div class="relative">
-              <ul class="isolate min-w-0 flex items-center">
-                {navMenuLinks.map((item) => (
-                  <li class="min-w-0 py-2">
-                    <a
-                      href={item.to}
-                      class="group relative w-full flex items-center gap-1.5 font-medium text-sm before:absolute before:z-[-1] before:rounded-md focus:outline-none focus-visible:outline-none focus-visible:before:outline-3 before:outline-blue/25 px-2.5 py-1.5 before:inset-x-px before:inset-y-0"
-                    >
-                      <span class="truncate">{item.label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </nav>
-        </div>
-      </div>
-    </header>
+  <body>
     <slot />
   </body>
 </html>
