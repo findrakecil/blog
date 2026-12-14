@@ -1,6 +1,8 @@
 ---
 import "@/styles/global.css";
 
+import Header from "@/components/blocks/Header.astro";
+
 const {
   lang = "en",
   title,
@@ -40,6 +42,17 @@ const {
     <meta property="twitter:image:alt" content={ogImageAlt} />
   </head>
   <body class="@container">
+    <Header
+      logo={{ label: "Findra", href: "/" }}
+      navigation={[
+        {
+          label: "About",
+          href: Astro.url.pathname === "/" ? "#" : "/",
+          active: Astro.url.pathname === "/",
+        },
+      ]}
+      navigationLabel="Site menu navigation"
+    />
     <slot />
   </body>
 </html>
