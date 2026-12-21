@@ -1,6 +1,7 @@
 ---
 import "@/styles/global.css";
 
+import { ThemeProvider } from "@/components/ui/theme-toggle";
 import {
   Layout,
   LayoutBody,
@@ -18,7 +19,9 @@ const { lang = "en", title, description, ogImage, ogImageAlt } = Astro.props;
     title={title}
     description={description}
     image={{ src: ogImage, alt: ogImageAlt }}
-  />
+  >
+    <ThemeProvider />
+  </LayoutHead>
   <LayoutBody>
     <Header
       logo={{ label: "Findra", href: "/" }}
