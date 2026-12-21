@@ -1,10 +1,13 @@
 ---
+import "@/styles/global.css";
+
 import {
   Layout,
   LayoutBody,
   LayoutHead,
   LayoutMain,
 } from "@/components/ui/layout";
+import { ThemeProvider } from "@/components/ui/theme-toggle";
 ---
 
 <Layout lang="en">
@@ -12,7 +15,9 @@ import {
     name="Fulldev UI"
     title="Page title"
     description="Page description"
-  />
+  >
+    <ThemeProvider />
+  </LayoutHead>
   <LayoutBody>
     <LayoutMain>
       <slot />
