@@ -1,9 +1,8 @@
 ---
-import { Separator } from "@/components/ui/separator";
-
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/blocks/Hero.astro";
 import Services from "@/components/blocks/Services.astro";
+import Footer from "@/components/blocks/Footer.astro";
 
 const name = "Liffindra Angga Zaaldian";
 const jobTitle = "Freelance Web Developer";
@@ -22,9 +21,8 @@ const url = "https://findrakecil.dev";
       { label: "Start a project", href: "mailto:lzaaldian@gmail.com" },
       { label: "See work", href: "#portfolio" },
     ]}
+    id="about"
   />
-
-  <Separator />
 
   <Services
     badge="Services"
@@ -54,6 +52,38 @@ const url = "https://findrakecil.dev";
         title: "Legacy PHP Support",
         description:
           "Maintain critical business operations or migrate older PHP codebase to modern, scalable architecture.",
+      },
+    ]}
+    id="about"
+  />
+
+  <Footer
+    brandName={name}
+    brandHref="/"
+    description="Freelance web developer specializing in Laravel, Vue.js, and Nuxt. Available for client projects and remote teams."
+    socials={[
+      {
+        label: "GitHub",
+        href: "https://github.com/findrakecil",
+        icon: "github",
+      },
+      {
+        label: "GitLab",
+        href: "https://gitlab.com/findrakecil",
+        icon: "gitlab",
+      },
+    ]}
+    columns={[
+      {
+        title: "On This Page",
+        links: [
+          { label: "About", href: "#about" },
+          { label: "Services", href: "#services" },
+        ],
+      },
+      {
+        title: "Explore",
+        links: [{ label: "About", href: "/" }],
       },
     ]}
   />
