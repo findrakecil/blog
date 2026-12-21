@@ -1,0 +1,21 @@
+---
+import {
+  Layout,
+  LayoutBody,
+  LayoutHead,
+  LayoutMain,
+} from "@/components/ui/layout";
+---
+
+<Layout lang="en">
+  <LayoutHead
+    name="Fulldev UI"
+    title="Page title"
+    description="Page description"
+  />
+  <LayoutBody>
+    <LayoutMain>
+      <slot />
+    </LayoutMain>
+  </LayoutBody>
+</Layout>
