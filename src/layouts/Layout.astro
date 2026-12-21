@@ -1,57 +1,38 @@
 ---
 import "@/styles/global.css";
 
+import {
+  Layout,
+  LayoutBody,
+  LayoutHead,
+  LayoutMain,
+} from "@/components/ui/layout";
 import Header from "@/components/blocks/Header.astro";
 
-const {
-  lang = "en",
-  title,
-  description,
-  ogType = "website",
-  ogUrl,
-  ogImage,
-  ogImageAlt,
-} = Astro.props;
+const { lang = "en", title, description, ogImage, ogImageAlt } = Astro.props;
 ---
 
-<html lang={lang}>
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="canonical" href={ogUrl} />
-
-    <title>{title}</title>
-
-    <meta name="description" content={description} />
-
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={ogUrl} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content={ogImageAlt} />
-    <meta property="og:locale" content={lang} />
-
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={ogImage} />
-    <meta property="twitter:image:alt" content={ogImageAlt} />
-  </head>
-  <body class="@container">
+<Layout lang={lang}>
+  <LayoutHead
+    name={title}
+    title={title}
+    description={description}
+    image={{ src: ogImage, alt: ogImageAlt }}
+  />
+  <LayoutBody>
     <Header
       logo={{ label: "Findra", href: "/" }}
       navigation={[
         {
           label: "About",
-          href: Astro.url.pathname === "/" ? "#" : "/",
+          href: "/",
           active: Astro.url.pathname === "/",
         },
       ]}
     />
-    <slot />
-  </body>
-</html>
+
+    <LayoutMain>
+      <slot />
+    </LayoutMain>
+  </LayoutBody>
+</Layout>
