@@ -8,6 +8,7 @@ import {
   LayoutMain,
 } from "@/components/ui/layout";
 import { ThemeProvider } from "@/components/ui/theme-toggle";
+import Header from "@/components/blocks/header.astro";
 ---
 
 <Layout lang="en">
@@ -19,6 +20,16 @@ import { ThemeProvider } from "@/components/ui/theme-toggle";
     <ThemeProvider />
   </LayoutHead>
   <LayoutBody>
+    <Header
+      logo={{
+        label: "Findra",
+        href: "/",
+      }}
+      navigation={[
+        { label: "About", href: "/", active: Astro.url.pathname === "/" },
+      ]}
+    />
+
     <LayoutMain>
       <slot />
     </LayoutMain>
