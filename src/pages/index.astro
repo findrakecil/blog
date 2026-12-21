@@ -1,11 +1,23 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/blocks/Hero.astro";
 
-const description = "Freelance Web Developer";
-const title = `Liffindra Angga Zaaldian - ${description}`;
+const name = "Liffindra Angga Zaaldian";
+const jobTitle = "Freelance Web Developer";
+const description =
+  "I build fast, scalable websites and web applications using Laravel, Vue.js, and Nuxt.";
+const title = `${name} - ${jobTitle}`;
 const url = "https://findrakecil.dev";
 ---
 
-<Layout title={title} description={description} ogUrl={url}>
-  <h1>Astro</h1>
+<Layout title={title} description={description}>
+  <Hero
+    title={jobTitle}
+    description={description}
+    badge="#OpenToWork"
+    buttons={[
+      { label: "Start a project", href: "mailto:lzaaldian@gmail.com" },
+      { label: "See work", href: "#portfolio" },
+    ]}
+  />
 </Layout>
