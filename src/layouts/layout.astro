@@ -9,14 +9,13 @@ import {
 } from "@/components/ui/layout";
 import { ThemeProvider } from "@/components/ui/theme-toggle";
 import Header from "@/components/blocks/header.astro";
+import Footer from "@/components/blocks/footer.astro";
+
+const name = "Liffindra Angga Zaaldian";
 ---
 
 <Layout lang="en">
-  <LayoutHead
-    name="Fulldev UI"
-    title="Page title"
-    description="Page description"
-  >
+  <LayoutHead name={name} title={name} description="Page description">
     <ThemeProvider />
   </LayoutHead>
   <LayoutBody>
@@ -33,5 +32,55 @@ import Header from "@/components/blocks/header.astro";
     <LayoutMain>
       <slot />
     </LayoutMain>
+
+    <Footer
+      brandName={name}
+      brandHref="/"
+      description="Freelance web developer based in Jakarta, Indonesia (UTC +7). Available for client projects and remote teams."
+      socials={[
+        {
+          label: "GitHub",
+          href: "https://github.com/findrakecil",
+          icon: "github",
+        },
+        {
+          label: "GitLab",
+          href: "https://gitlab.com/findrakecil",
+          icon: "gitlab",
+        },
+        {
+          label: "Instagram",
+          href: "https://instagram.com/findrakecil",
+          icon: "instagram",
+        },
+      ]}
+      columns={[
+        {
+          title: "Services",
+          links: [
+            { label: "Landing Page", href: "/services/landing-page/" },
+            { label: "Corporate Site", href: "/services/corporate-site/" },
+          ],
+        },
+        {
+          title: "Projects",
+          links: [
+            {
+              label: "Compromeez",
+              href: "https://compromeez.findrakecil.dev/",
+            },
+            {
+              label: "Alabaster Themes",
+              href: "https://alabaster-themes.pages.dev/",
+            },
+            { label: "Anchor", href: "https://anchor.findrakecil.dev/" },
+          ],
+        },
+        {
+          title: "Explore",
+          links: [{ label: "About", href: "/" }],
+        },
+      ]}
+    />
   </LayoutBody>
 </Layout>
