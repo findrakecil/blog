@@ -37,8 +37,8 @@ type Props = HTMLAttributes<"header"> & {
     href: string;
     active?: boolean;
   }[];
-  navigationLabel: string;
-  menu: {
+  navigationLabel?: string;
+  menu?: {
     label: string;
     title: string;
     description: string;
@@ -51,7 +51,7 @@ const {
   class: className,
   logo,
   navigation,
-  navigationLabel,
+  navigationLabel = "Site menu navigation",
   menu = {
     label: "Open menu",
     title: "Menu",
