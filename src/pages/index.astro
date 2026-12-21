@@ -1,6 +1,9 @@
 ---
+import { Separator } from "@/components/ui/separator";
+
 import Layout from "@/layouts/Layout.astro";
 import Hero from "@/components/blocks/Hero.astro";
+import Services from "@/components/blocks/Services.astro";
 
 const name = "Liffindra Angga Zaaldian";
 const jobTitle = "Freelance Web Developer";
@@ -18,6 +21,40 @@ const url = "https://findrakecil.dev";
     buttons={[
       { label: "Start a project", href: "mailto:lzaaldian@gmail.com" },
       { label: "See work", href: "#portfolio" },
+    ]}
+  />
+
+  <Separator />
+
+  <Services
+    badge="Services"
+    title="High-performance websites and web apps built to scale"
+    description="From conversion-focused landing pages and corporate sites to dedicated engineering support, delivered with modern Laravel, Vue.js, and Nuxt architecture."
+    features={[
+      {
+        icon: "rocket",
+        title: "Landing Page",
+        description:
+          "High-converting single-page website tailored for a specific product, launch, or campaign.",
+      },
+      {
+        icon: "briefcase-business",
+        title: "Corporate Site",
+        description:
+          "Brand-aligned dynamic website with clean CMS, fast load times, and solid SEO fundamentals.",
+      },
+      {
+        icon: "code-xml",
+        title: "Product Development",
+        description:
+          "Build custom web applications from scratch or join your existing engineering team to ship features faster.",
+      },
+      {
+        icon: "wrench",
+        title: "Legacy PHP Support",
+        description:
+          "Maintain critical business operations or migrate older PHP codebase to modern, scalable architecture.",
+      },
     ]}
   />
 </Layout>
