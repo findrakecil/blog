@@ -81,7 +81,13 @@ const desktopClass = fold === "xl" ? "xl:flex" : "lg:flex";
 const mobileClass = fold === "xl" ? "xl:hidden" : "lg:hidden";
 ---
 
-<Header class={cn("border-b", className)} {...props}>
+<Header
+  class={cn(
+    "bg-background/75 backdrop-blur-sm border-b sticky top-0",
+    className,
+  )}
+  {...props}
+>
   <HeaderContainer class="justify-between">
     <HeaderGroup>
       <Logo href={logo.href}>
