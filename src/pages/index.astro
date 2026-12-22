@@ -1,7 +1,15 @@
 ---
 import Layout from "@/layouts/layout.astro";
+import Hero from "@/components/blocks/hero.astro";
 ---
 
 <Layout>
-  <h1>Hello!</h1>
+  <Hero
+    title="I build brand-aligned, fast-loading websites"
+    description="From conversion-focused landing pages built with Astro to dynamic corporate site powered by Compromeez CMS."
+    buttons={[
+      { label: "Start project", href: "/" },
+      { label: "Browse portfolio", href: "#portfolio" },
+    ]}
+  />
 </Layout>

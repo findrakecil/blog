@@ -1,0 +1,16 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types"
+
+import { Heading, type HeadingSize } from "@/components/ui/heading"
+
+type Props<Tag extends HTMLTag = "h2"> = Polymorphic<{
+  as: Tag
+  size?: HeadingSize
+}>
+
+const { as = "h2", ...props } = Astro.props
+---
+
+<Heading as={as} data-slot="section-title" {...props}>
+  <slot />
+</Heading>
