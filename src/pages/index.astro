@@ -2,9 +2,13 @@
 import Layout from "@/layouts/layout.astro";
 import Hero from "@/components/blocks/hero.astro";
 import Content from "@/components/blocks/content.astro";
+import Portfolio from "@/components/blocks/portfolio.astro";
 import { Separator } from "@/components/ui/separator";
 
-import landingPage from "../assets/landing-page.png";
+import landingPage from "@/assets/landing-page.png";
+import portfolioNexanova from "@/assets/portfolio/nexanova-global-technology.png";
+import portfolioIntiPilar from "@/assets/portfolio/inti-pilar-berjaya.png";
+import portfolioGemati from "@/assets/portfolio/gemati-mitra-industri.png";
 
 const mailTo = "mailto:lzaaldian@gmail.com";
 ---
@@ -50,5 +54,84 @@ const mailTo = "mailto:lzaaldian@gmail.com";
       { label: "Get started", href: mailTo },
       { label: "View examples", href: "/services/landing-page/" },
     ]}
+  />
+
+  <Separator />
+
+  <Portfolio
+    badge="Portfolio"
+    title="Delivered client projects"
+    products={[
+      {
+        image: {
+          src: portfolioNexanova,
+          alt: "",
+        },
+        title: "Nexanova Global Technology",
+        description:
+          "Translated existing brand guidelines and UI designs into a fast, responsive corporate site built for smooth performance.",
+        stack: [
+          {
+            label: "Laravel",
+            icon: "laravel",
+          },
+          {
+            label: "Vue.js",
+            icon: "vuedotjs",
+          },
+          {
+            label: "Tailwind CSS",
+            icon: "tailwindcss",
+          },
+        ],
+      },
+      {
+        image: {
+          src: portfolioIntiPilar,
+          alt: "",
+        },
+        title: "Inti Pilar Berjaya",
+        description:
+          "Built a responsive, structured corporate site and services showcase tailored for enterprise visitors across desktop and mobile devices.",
+        stack: [
+          {
+            label: "Laravel",
+            icon: "laravel",
+          },
+          {
+            label: "Vue.js",
+            icon: "vuedotjs",
+          },
+          {
+            label: "Tailwind CSS",
+            icon: "tailwindcss",
+          },
+        ],
+      },
+      {
+        image: {
+          src: portfolioGemati,
+          alt: "",
+        },
+        title: "Gemati Mitra Industri",
+        description:
+          "Engineered a lightweight, fast-loading landing page focused on clear messaging, sharp UI, and high visitor conversion.",
+        stack: [
+          {
+            label: "Nuxt",
+            icon: "nuxt",
+          },
+          {
+            label: "Vue.js",
+            icon: "vuedotjs",
+          },
+          {
+            label: "Tailwind CSS",
+            icon: "tailwindcss",
+          },
+        ],
+      },
+    ]}
+    id="portfolio"
   />
 </Layout>
