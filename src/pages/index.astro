@@ -1,6 +1,12 @@
 ---
 import Layout from "@/layouts/layout.astro";
 import Hero from "@/components/blocks/hero.astro";
+import Content from "@/components/blocks/content.astro";
+import { Separator } from "@/components/ui/separator";
+
+import landingPage from "../assets/landing-page.png";
+
+const mailTo = "mailto:lzaaldian@gmail.com";
 ---
 
 <Layout>
@@ -8,8 +14,25 @@ import Hero from "@/components/blocks/hero.astro";
     title="I build brand-aligned, fast-loading websites"
     description="From conversion-focused landing page for personal and small business to dynamic website for corporate site or mission-driven organization."
     buttons={[
-      { label: "Start project", href: "/" },
+      { label: "Start project", href: mailTo },
       { label: "Browse portfolio", href: "#portfolio" },
     ]}
+  />
+
+  <Separator />
+
+  <Content
+    title="High-converting landing page"
+    description="Single-page website tailored for a specific product, launch, or campaign."
+    features={[
+      "Crisp, fluid layouts across every screen size.",
+      "Sub-second loads and zero sluggishness.",
+      "Sharp copy and CTAs built for action.",
+    ]}
+    buttons={[
+      { label: "Get started", href: mailTo },
+      { label: "View examples", href: "/services/landing-page/" },
+    ]}
+    image={{ src: landingPage, alt: "screenshot of Gemati web page" }}
   />
 </Layout>
