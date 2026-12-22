@@ -1,0 +1,36 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+import { cn } from "@/lib/utils";
+import {
+  Section,
+  type SectionAction,
+  SectionActions,
+  SectionContainer,
+  SectionDescription,
+  SectionTitle,
+} from "@/components/ui/section";
+
+type Props = HTMLAttributes<"section"> & {
+  title: string;
+  description: string;
+  buttons?: SectionAction[];
+};
+
+const { class: className, title, description, buttons, ...props } = Astro.props;
+---
+
+<Section
+  class={cn("border-y border-primary/15 bg-primary/10", className)}
+  {...props}
+>
+  <SectionContainer class="flex flex-col items-center gap-8 text-center">
+    <div class="flex max-w-2xl flex-col items-center gap-5">
+      <SectionTitle class="leading-[1.1]">{title}</SectionTitle>
+      <SectionDescription class="text-foreground/80">
+        {description}
+      </SectionDescription>
+    </div>
+    <SectionActions buttons={buttons} size="lg" class="justify-center" />
+  </SectionContainer>
+</Section>

@@ -3,6 +3,7 @@ import Layout from "@/layouts/layout.astro";
 import Hero from "@/components/blocks/hero.astro";
 import Content from "@/components/blocks/content.astro";
 import Portfolio from "@/components/blocks/portfolio.astro";
+import CallToAction from "@/components/blocks/cta.astro";
 import { Separator } from "@/components/ui/separator";
 
 import landingPage from "@/assets/landing-page.png";
@@ -133,5 +134,11 @@ const mailTo = "mailto:lzaaldian@gmail.com";
       },
     ]}
     id="portfolio"
+  />
+
+  <CallToAction
+    title="Have a project in mind?"
+    description="Tell me what you want to ship next."
+    buttons={[{ label: "Send me an email", href: mailTo }]}
   />
 </Layout>
